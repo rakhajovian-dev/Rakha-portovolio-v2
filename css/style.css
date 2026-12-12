@@ -1,0 +1,317 @@
+/* =========================================================
+   PORTOFOLIO NABIL RAKHA — LIQUID GLASS EDITION
+   Daftar isi:
+   1 Token · 
+   2 Reset · 
+   3 Glass · 
+   4 Ambient · 
+   5 Navbar+Maskot
+   6 Hero · 
+   7 About · 
+   8 Folder 3D · 
+   9 Portfolio · 
+   10 Galeri · 
+   11 Contact
+   12 Modal · 
+   13 Responsif · 
+   14 Reduced Motion
+   Animasi hanya memakai transform & opacity agar tetap 60fps.
+   ========================================================= */
+
+/* ---------- 1. TOKEN ---------- */
+:root{
+  --navy-0:#030816; --navy-1:#071330;
+  --azure:#2563EB; --sky:#38BDF8; --indigo:#6366F1; --violet:#8B5CF6;
+  --text-1:#F8FAFC; --text-2:#CBD5E1;
+  --glass-bg:rgba(15,30,68,.38);
+  --glass-line:rgba(255,255,255,.18);
+  --glass-blur:blur(18px) saturate(160%);
+  --radius:24px;
+  --font-display:'Syne',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-script:'Allura',cursive;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --nav-top:calc(env(safe-area-inset-top,0px) + 52px);
+}
+@property --r{syntax:'<length>';inherits:true;initial-value:0px}
+
+/* ---------- 2. RESET & DASAR ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;min-height:100vh;font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--text-2);
+  background:linear-gradient(180deg,var(--navy-0) 0%,var(--navy-1) 100%) fixed;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;color:var(--text-1);font-family:var(--font-display);line-height:1.1}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:12px}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--text-1);margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--text-1);background:rgba(3,8,22,.45);border:1px solid var(--glass-line);border-radius:14px;padding:12px 14px;transition:border-color .25s,box-shadow .25s}
+input::placeholder,textarea::placeholder{color:rgba(203,213,225,.55)}
+input:focus,textarea:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+textarea{resize:vertical;min-height:90px}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+.section{position:relative;padding:110px 0 80px}
+.section-title{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:.04em;text-align:center;margin-bottom:36px}
+.block-title{font-size:1.4rem;letter-spacing:.1em;margin:64px 0 24px}
+
+/* ---------- 3. LIQUID GLASS (permukaan dasar) ---------- */
+.glass{
+  position:relative;background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.35),inset -1px -1px 0 rgba(99,102,241,.25),
+             inset 0 0 22px rgba(56,189,248,.08),0 14px 40px rgba(0,0,0,.35);
+}
+.card{border-radius:var(--radius);padding:28px}
+.card h3{font-size:1.25rem;letter-spacing:.1em;margin-bottom:16px}
+.card h3.sub{margin-top:34px}
+/* kilau kaca yang menyapu saat hover */
+.glass-shine{position:relative;overflow:hidden}
+.glass-shine::after,.btn-capsule::after,.btn-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
+.glass-shine:hover::after,.btn-capsule:hover::after,.btn-glass:hover::after{transform:translateX(120%)}
+
+.btn-capsule,.btn-glass{display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:999px;font-weight:700;letter-spacing:.14em;color:var(--text-1);transition:transform .35s var(--ease),border-color .3s,background .3s}
+.btn-capsule{min-width:190px;padding:14px 34px;font-size:.95rem}
+.btn-glass{padding:12px 26px;font-size:.82rem;text-align:center}
+.btn-capsule:hover,.btn-glass:hover{transform:translateY(-3px) scale(1.03);border-color:var(--sky);background:rgba(37,99,235,.35)}
+.btn-capsule:active,.btn-glass:active{transform:scale(.97)}
+
+/* ---------- 4. AMBIENT LIQUID ORBS ---------- */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.orb-1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:radial-gradient(circle,var(--azure),transparent 68%);animation:orbA 26s ease-in-out infinite alternate}
+.orb-2{width:40vmax;height:40vmax;right:-14vmax;top:32vh;background:radial-gradient(circle,var(--violet),transparent 68%);animation:orbB 32s ease-in-out infinite alternate}
+.orb-3{width:34vmax;height:34vmax;left:18vw;bottom:-14vmax;background:radial-gradient(circle,var(--indigo),transparent 68%);animation:orbA 38s ease-in-out infinite alternate-reverse}
+@keyframes orbA{to{transform:translate3d(14vw,10vh,0) scale(1.15)}}
+@keyframes orbB{to{transform:translate3d(-16vw,-12vh,0) scale(.9)}}
+
+/* ---------- 5. NAVBAR + MASKOT ---------- */
+#navbar{position:fixed;z-index:50;top:var(--nav-top);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px)}
+#nav-pill{display:flex;gap:2px;padding:6px;border-radius:999px;overflow:hidden}
+.nav-link{position:relative;z-index:1;padding:10px 22px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--text-2);transition:color .3s}
+.nav-link:hover{color:var(--text-1)}
+.nav-link.is-active{color:#fff}
+/* kapsul biru menyala: --ix (posisi) & --iw (lebar) diatur JS */
+#nav-indicator{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:var(--iw,90px);transform:translateX(var(--ix,6px));
+  border-radius:999px;background:linear-gradient(135deg,var(--azure),var(--sky));
+  box-shadow:0 0 22px rgba(56,189,248,.6),inset 1px 1px 0 rgba(255,255,255,.5);
+  transition:transform .55s var(--ease),width .55s var(--ease)}
+/* maskot: --mx (posisi X pusat menu aktif) diatur JS */
+#nav-mascot{position:absolute;z-index:2;left:0;bottom:calc(100% - 10px);width:44px;height:44px;margin-left:-22px;pointer-events:none;
+  transform:translateX(var(--mx,60px));transition:transform .55s var(--ease)}
+#nav-mascot svg{overflow:visible;transform-origin:50% 100%}
+#nav-mascot .mascot-arm{transform-box:fill-box;transform-origin:0 50%}
+#nav-mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+#nav-mascot.is-hop svg{animation:hop .6s var(--ease)}
+#nav-mascot.is-wave .mascot-arm{animation:wave .7s ease-in-out 2}
+#nav-mascot.is-happy .eye{animation:none;transform:scaleY(.25)}
+#nav-mascot.is-happy .mascot-mouth{transform:scaleY(1.6);transform-box:fill-box;transform-origin:center}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(0) scale(1.12,.86)}55%{transform:translateY(-14px) scale(.92,1.1)}80%{transform:translateY(0) scale(1.08,.92)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+/* ---------- 6. HERO ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 90px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.mountain{position:absolute;left:-2%;bottom:0;width:104%;height:46%;will-change:transform;transform:translate3d(0,var(--py,0px),0)}
+.layer-mid{height:36%}.layer-near{height:26%}
+#particles{position:absolute;inset:0}
+.particle{position:absolute;width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:#bfe8ff;box-shadow:0 0 8px var(--sky);opacity:0;animation:twinkle var(--d,6s) ease-in-out var(--delay,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-18px)}}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+.script{font-family:var(--font-script);font-size:clamp(3rem,8vw,5.4rem);line-height:1;color:var(--sky);text-shadow:0 0 30px rgba(56,189,248,.5);margin-bottom:-6px}
+.hero-title{font-size:clamp(2.8rem,10vw,6.6rem);font-weight:800;letter-spacing:.02em;text-shadow:0 8px 40px rgba(37,99,235,.55)}
+.hero-sub{margin-top:10px;font-weight:600;font-size:clamp(.9rem,2.4vw,1.3rem);letter-spacing:.7em;color:var(--text-2)}
+.game-menu{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:44px}
+.photo-frame{margin:0;border-radius:36px;padding:12px;overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:26px;aspect-ratio:4/5;background:#0b1d4d}
+#hero-photo{justify-self:center;width:min(100%,380px)}
+.floating{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-14px) rotate(.6deg)}}
+.scroll-hint{position:absolute;z-index:1;left:50%;bottom:26px;width:24px;height:40px;margin-left:-12px;border:2px solid var(--glass-line);border-radius:14px}
+.scroll-hint span{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--sky);animation:scrollDot 1.8s ease-in-out infinite}
+@keyframes scrollDot{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
+
+/* ---------- 7. ABOUT ---------- */
+.about-head{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center;margin-bottom:44px}
+.hello{font-weight:600;letter-spacing:.4em;font-size:.9rem;color:var(--sky)}
+.about-name{font-size:clamp(2.4rem,7vw,4.8rem);font-weight:800;margin:8px 0 28px}
+.about-actions{display:flex;flex-wrap:wrap;gap:14px}
+/* foto 2 lapis: --x --y --r diatur JS; clip-path mengintip layer kedua */
+#profile-photo-box{width:100%;justify-self:end;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.profile-layer-base{width:100%}
+#profile-layer-top{position:absolute;inset:12px;border-radius:26px;overflow:hidden;pointer-events:none;
+  clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));transition:--r .45s var(--ease)}
+#profile-layer-top img{width:100%;height:100%;border-radius:0}
+.photo-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:5px 14px;border-radius:999px;font-size:.7rem;background:rgba(3,8,22,.6);color:var(--text-1);white-space:nowrap;transition:opacity .4s;pointer-events:none}
+#profile-photo-box.is-active .photo-hint{opacity:0}
+.about-me p{max-width:78ch;font-size:1.02rem}
+.timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.timeline ol{position:relative;display:grid;gap:22px;padding-left:4px}
+.timeline ol::before{content:"";position:absolute;left:20px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--sky),var(--violet));border-radius:2px}
+.timeline li{position:relative;display:flex;gap:16px;align-items:flex-start}
+.timeline .num{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-family:var(--font-display);font-weight:800;font-size:.85rem;color:#fff;background:linear-gradient(135deg,var(--azure),var(--violet));box-shadow:0 0 16px rgba(99,102,241,.55);z-index:1}
+.timeline h4{font-size:1rem;margin-bottom:2px}
+.timeline p{font-size:.9rem}
+
+/* ---------- 8. FOLDER 3D ---------- */
+.folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;padding-top:30px}
+.folder-card{position:relative;display:block;width:100%;height:190px;perspective:900px;text-align:left}
+.folder-back{position:absolute;inset:18px 0 0;border-radius:22px;background:linear-gradient(160deg,rgba(99,102,241,.55),rgba(37,99,235,.35));border:1px solid var(--glass-line)}
+.folder-back::before{content:"";position:absolute;left:0;top:-16px;width:44%;height:22px;border-radius:14px 14px 0 0;background:rgba(99,102,241,.55);border:1px solid var(--glass-line);border-bottom:0}
+.folder-peek{position:absolute;left:8%;right:8%;top:30px;height:120px;display:flex;justify-content:center;gap:10px;pointer-events:none;z-index:1}
+.folder-peek img{width:32%;height:100%;object-fit:cover;border-radius:10px;border:3px solid rgba(255,255,255,.85);background:#0b1d4d;box-shadow:0 8px 18px rgba(0,0,0,.4);
+  transform:translateY(34px) rotate(var(--pr,0deg));opacity:.0;transition:transform .55s var(--ease),opacity .4s}
+.folder-peek img:nth-child(1){--pr:-7deg}.folder-peek img:nth-child(2){--pr:0deg;transition-delay:.05s}.folder-peek img:nth-child(3){--pr:7deg;transition-delay:.1s}
+.folder-front{position:absolute;z-index:2;inset:44px 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:22px 24px;border-radius:22px;color:var(--text-1);
+  transform-origin:50% 100%;transition:transform .55s var(--ease)}
+.folder-front svg{color:var(--sky);margin-bottom:8px}
+.folder-front strong{font-family:var(--font-display);font-size:1.3rem}
+.folder-front em{font-style:normal;font-size:.85rem;color:var(--text-2)}
+.folder-card:hover .folder-front,.folder-card:focus-visible .folder-front{transform:rotateX(-24deg) translateY(6px)}
+.folder-card:hover .folder-peek img,.folder-card:focus-visible .folder-peek img{opacity:1;transform:translateY(-34px) rotate(var(--pr,0deg))}
+
+/* ---------- Skill ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill{display:flex;flex-direction:column;gap:6px;padding:24px;min-height:190px;transition:transform .4s var(--ease),border-color .3s}
+.skill:hover{transform:translateY(-6px);border-color:var(--sky)}
+.skill svg{width:46px;height:46px;margin-bottom:10px}
+.skill h4{font-size:1.05rem}
+.skill p{font-size:.88rem}
+
+/* ---------- 9. PORTFOLIO ---------- */
+.tabs{position:relative;display:flex;width:max-content;max-width:100%;margin:0 auto 36px;padding:6px;border-radius:999px;overflow:hidden}
+.tab-btn{position:relative;z-index:1;padding:11px 26px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--text-2);transition:color .3s}
+.tab-btn.is-active{color:#fff}
+/* --tx & --tw diatur JS */
+#tab-indicator{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:var(--tw,110px);transform:translateX(var(--tx,6px));border-radius:999px;
+  background:linear-gradient(135deg,var(--azure),var(--violet));box-shadow:0 0 20px rgba(99,102,241,.55),inset 1px 1px 0 rgba(255,255,255,.4);
+  transition:transform .5s var(--ease),width .5s var(--ease)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;transition:opacity .3s,transform .3s var(--ease)}
+.portfolio-grid.is-leaving{opacity:0;transform:translateY(12px)}
+/* Kartu hasil render JS */
+.work-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:10px 10px 16px;border-radius:22px;text-align:left;cursor:pointer;
+  animation:cardIn .55s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms);transition:transform .45s var(--ease),border-color .3s}
+.work-card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--sky)}
+.work-thumb{overflow:hidden;border-radius:16px;aspect-ratio:3/4;background:#0b1d4d}
+.work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.work-card:hover .work-thumb img{transform:scale(1.08)}
+.work-info{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px}
+.work-info h4{font-size:.95rem;font-family:var(--font-body);font-weight:700}
+.work-btn{flex:none;padding:7px 14px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.12em;color:#fff;background:linear-gradient(135deg,var(--azure),var(--sky))}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- 10. GALERI MIRING ---------- */
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;padding:20px 0 30px}
+.polaroid{--rot:0deg;position:relative;z-index:1;width:200px;margin:0 -10px;padding:10px 10px 14px;border-radius:16px;text-align:center;
+  transform:rotate(var(--rot));cursor:pointer;transition:transform .5s var(--ease),border-color .3s}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#0b1d4d}
+.polaroid figcaption{margin-top:10px;font-size:.82rem;color:var(--text-1);opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s var(--ease)}
+.polaroid:hover,.polaroid:focus-visible,.polaroid.is-open{z-index:10;transform:rotate(0deg) scale(1.06);border-color:var(--sky)}
+.polaroid:hover figcaption,.polaroid:focus-visible figcaption,.polaroid.is-open figcaption{opacity:1;transform:none}
+
+/* ---------- 11. CONTACT ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.social-list{display:grid;gap:12px}
+.social-link{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;font-weight:600;color:var(--text-1);background:rgba(255,255,255,.05);border:1px solid var(--glass-line);word-break:break-all;transition:transform .35s var(--ease),border-color .3s,background .3s}
+.social-link:hover{transform:translateX(6px);border-color:var(--sky);background:rgba(37,99,235,.28)}
+.social-link svg{flex:none;color:var(--sky)}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.avatar-row{display:flex;gap:14px;align-items:flex-end}
+.grow{flex:1}
+.avatar-pick{position:relative;flex:none;width:56px;height:56px;margin:0;cursor:pointer}
+.avatar-pick img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--sky);background:#0b1d4d}
+.avatar-pick span{position:absolute;right:-6px;bottom:-4px;padding:1px 7px;border-radius:999px;font-size:.62rem;font-weight:700;color:#fff;background:var(--azure)}
+#guestbook-form .btn-glass{margin-top:18px}
+.guest-list{display:grid;gap:14px;margin-top:28px;max-height:420px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--azure) transparent}
+.guest-item{display:flex;gap:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--glass-line);animation:cardIn .5s var(--ease) both}
+.guest-avatar{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#0b1d4d}
+.guest-body{min-width:0}
+.guest-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.guest-meta strong{color:var(--text-1)}
+.guest-meta time{font-size:.74rem;color:var(--sky)}
+.guest-body p{margin-top:4px;font-size:.92rem;overflow-wrap:anywhere}
+.footer{margin-top:70px;text-align:center;font-size:.82rem;color:rgba(203,213,225,.7)}
+
+/* ---------- 12. MODAL ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+.modal.is-open{visibility:visible;opacity:1;transition:opacity .35s}
+.modal-backdrop{position:absolute;inset:0;background:rgba(3,8,22,.62)}
+.modal-panel{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow-y:auto;padding:34px 30px 30px;border-radius:30px;
+  transform:translateY(30px) scale(.94);transition:transform .5s var(--ease)}
+.modal.is-open .modal-panel{transform:none}
+.modal-panel.small{width:min(420px,100%)}
+.modal-panel.wide{width:min(900px,100%)}
+.modal-panel.center{text-align:center}
+.modal-panel h3{font-size:1.5rem;letter-spacing:.1em;margin-bottom:18px}
+.modal-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;font-size:1.5rem;line-height:1;color:var(--text-1);background:rgba(255,255,255,.08);border:1px solid var(--glass-line);transition:transform .3s var(--ease),background .3s}
+.modal-close:hover{transform:rotate(90deg);background:rgba(37,99,235,.5)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--glass-line);color:var(--text-1);font-weight:600}
+.switch{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.1em}
+.switch i{position:relative;width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--glass-line);transition:background .3s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .35s var(--ease)}
+.switch[aria-checked="true"] i{background:linear-gradient(135deg,var(--azure),var(--sky))}
+.switch[aria-checked="true"] i::after{transform:translateX(22px)}
+.switch b{min-width:28px;color:var(--sky)}
+.center .form-actions{justify-content:center}
+.detail-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.detail-img{width:100%;max-height:70vh;object-fit:contain;border-radius:18px;background:#0b1d4d}
+.detail-info h3{margin-top:10px;font-size:1.7rem;letter-spacing:.03em}
+.detail-meta{color:var(--sky);font-weight:600;margin-bottom:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.badge{padding:5px 14px;border-radius:999px;font-size:.74rem;font-weight:700;color:var(--text-1);background:rgba(99,102,241,.35);border:1px solid var(--glass-line)}
+.cv h3{margin:0 0 4px;font-size:1.8rem}
+.cv-role{color:var(--sky);font-weight:600}
+.cv-contact{font-size:.82rem;margin:6px 0 10px}
+.cv h4{margin:18px 0 4px;font-size:.95rem;letter-spacing:.1em;border-bottom:1px solid var(--glass-line);padding-bottom:4px}
+@media print{
+  body *{visibility:hidden}
+  #cv-print,#cv-print *{visibility:visible}
+  #cv-print{position:absolute;inset:0;padding:24px;color:#111}
+  #cv-print h3,#cv-print h4{color:#111}
+}
+
+/* ---------- 13. RESPONSIF ---------- */
+@media (max-width:900px){
+  .hero-inner,.about-head,.contact-grid,.timeline-grid,.detail-layout{grid-template-columns:1fr}
+  .hero-inner{text-align:center}
+  .game-menu{align-items:center}
+  #hero-photo{order:-1;width:min(70%,260px)}
+  #profile-photo-box{justify-self:center;width:min(100%,340px)}
+  .about-intro{text-align:center}.about-actions{justify-content:center}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+}
+@media (max-width:640px){
+  /* performa mobile: blur lebih ringan & orb diredam */
+  :root{--glass-blur:blur(10px) saturate(150%)}
+  .orb{filter:blur(50px);opacity:.4}
+  .section{padding:96px 0 60px}
+  .container{width:calc(100% - 28px)}
+  .nav-link{padding:9px 12px;font-size:.66rem;letter-spacing:.06em}
+  .hero{padding-top:130px}
+  .hero-sub{letter-spacing:.4em}
+  .btn-capsule{min-width:170px}
+  .card{padding:22px 18px}
+  .folder-grid{grid-template-columns:1fr;gap:34px}
+  .skill-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .skill{padding:18px;min-height:170px}
+  .tab-btn{padding:10px 12px;font-size:.66rem;letter-spacing:.06em}
+  .work-info{flex-direction:column;align-items:flex-start}
+  .polaroid{width:44%;margin:-6px -4px}
+  .modal-panel{padding:30px 18px 22px}
+  .setting-row{font-size:.92rem}
+}
+
+/* ---------- 14. REDUCED MOTION (prefers-reduced-motion atau body.reduce-motion dari OPTION) ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body.reduce-motion{scroll-behavior:auto}
+html:has(body.reduce-motion){scroll-behavior:auto}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition-duration:.01ms!important}
+body.reduce-motion .mountain{transform:none}
+body.reduce-motion .particle{display:none}
