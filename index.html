@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nabil Rakha — Portofolio Desain Grafis</title>
+<meta name="description" content="Portofolio desain grafis interaktif Nabil Rakha Haidar: poster, konten media sosial, sertifikat, dan penghargaan.">
+<meta name="theme-color" content="#030816">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== LATAR GLOBAL: ambient liquid orbs (dianimasikan lewat CSS) ===== -->
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+</div>
+
+<!-- ===== NAVBAR: floating liquid glass pill + maskot ===== -->
+<header id="navbar">
+  <!-- Maskot chibi SVG: posisi digeser JS ke menu aktif -->
+  <div id="nav-mascot" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="44" height="44">
+      <g class="mascot-body">
+        <ellipse cx="32" cy="58" rx="14" ry="4" fill="rgba(0,0,0,.25)"/>
+        <rect x="18" y="38" width="28" height="18" rx="9" fill="#2563EB"/>
+        <g class="mascot-arm"><rect x="44" y="40" width="10" height="6" rx="3" fill="#38BDF8"/></g>
+        <rect x="10" y="40" width="10" height="6" rx="3" fill="#38BDF8"/>
+        <circle cx="32" cy="26" r="17" fill="#F8FAFC"/>
+        <path d="M15 24c2-12 12-15 20-14 8 1 14 6 14 14-6-5-14-7-34 0z" fill="#1E3A8A"/>
+        <g class="mascot-eyes"><ellipse class="eye" cx="25" cy="28" rx="2.4" ry="3.2" fill="#0F172A"/><ellipse class="eye" cx="39" cy="28" rx="2.4" ry="3.2" fill="#0F172A"/></g>
+        <circle cx="21" cy="33" r="2.6" fill="#F9A8D4" opacity=".7"/><circle cx="43" cy="33" r="2.6" fill="#F9A8D4" opacity=".7"/>
+        <path class="mascot-mouth" d="M28 34q4 4 8 0" stroke="#0F172A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <nav id="nav-pill" class="glass" aria-label="Navigasi utama">
+    <span id="nav-indicator" aria-hidden="true"></span>
+    <a href="#home" class="nav-link is-active" data-target="home">HOME</a>
+    <a href="#about" class="nav-link" data-target="about">ABOUT</a>
+    <a href="#portfolio" class="nav-link" data-target="portfolio">PORTFOLIO</a>
+    <a href="#contact" class="nav-link" data-target="contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 1. HOME ============ -->
+<section id="home" class="section hero">
+  <!-- Latar pemandangan malam: siluet gunung berlapis (parallax via data-depth) -->
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="mountain layer-far" data-depth="0.15" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V220l140-70 120 60 150-110 170 120 130-60 190 100 150-90 190 110 200-60v280z" fill="#0b1d4d"/></svg>
+    <svg class="mountain layer-mid" data-depth="0.3" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V270l180-90 140 80 190-130 200 140 160-70 220 120 350-100v180z" fill="#071538"/></svg>
+    <svg class="mountain layer-near" data-depth="0.5" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V320l200-80 160 70 220-100 240 110 200-60 420 90v50z" fill="#030816"/></svg>
+    <div id="particles"></div>
+  </div>
+
+  <div class="hero-inner container">
+    <div class="hero-text">
+      <p class="script">Rakha</p>
+      <h1 class="hero-title">PORTFOLIO</h1>
+      <p class="hero-sub">DESIGN GRAPHIC</p>
+
+      <!-- Menu bergaya game -->
+      <div class="game-menu" role="group" aria-label="Menu utama">
+        <button id="btn-start" class="btn-capsule glass" type="button">START</button>
+        <button id="btn-option" class="btn-capsule glass" type="button">OPTION</button>
+        <button id="btn-exit" class="btn-capsule glass" type="button">EXIT</button>
+      </div>
+    </div>
+
+    <!-- Foto hero dalam bingkai kaca. GANTI: assets/profile-hero.svg -->
+    <figure id="hero-photo" class="glass photo-frame floating">
+      <img src="assets/profile-hero.svg" alt="Foto Nabil Rakha" width="420" height="520">
+    </figure>
+  </div>
+  <a href="#about" class="scroll-hint" aria-label="Gulir ke bawah"><span></span></a>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section id="about" class="section about">
+  <div class="container">
+
+    <div class="about-head">
+      <div class="about-intro">
+        <p class="hello">HELLO, I'AM</p>
+        <h2 class="about-name">NABIL RAKHA</h2>
+        <div class="about-actions">
+          <button id="btn-cv" class="btn-glass glass" type="button">VIEW CV</button>
+          <button id="btn-projects" class="btn-glass glass" type="button">VIEW PROJECTS</button>
+        </div>
+      </div>
+
+      <!-- Foto interaktif 2 lapis. GANTI: assets/profile-layer-1.svg (Casual/Formal) & assets/profile-layer-2.svg (Creative) -->
+      <div id="profile-photo-box" class="glass photo-frame" aria-label="Foto profil interaktif; gerakkan kursor atau sentuh untuk melihat tampilan kedua">
+        <img class="profile-layer-base" src="assets/profile-layer-1.svg" alt="Nabil Rakha tampilan formal" width="420" height="520" draggable="false">
+        <div id="profile-layer-top">
+          <img src="assets/profile-layer-2.svg" alt="Nabil Rakha tampilan kreatif" width="420" height="520" draggable="false">
+        </div>
+        <span class="photo-hint">Geser kursor / sentuh foto</span>
+      </div>
+    </div>
+
+    <!-- Panel About Me -->
+    <article class="glass card about-me">
+      <h3>ABOUT ME</h3>
+      <p>Saya Nabil Rakha Haidar, mahasiswa Program Studi Hukum Ekonomi Syariah (HES) di UIN Raden Mas Said Surakarta yang memiliki ketertarikan mendalam di bidang graphic design. Tumbuh pada pola pikir analitis dari latar belakang akademis dengan kreativitas visual, saya berfokus menciptakan desain grafis dan konten visual yang estetis, komunikatif, serta tepat sasaran menggunakan CorelDRAW, Canva, Pixellab, CapCut, hingga Alight Motion.</p>
+    </article>
+
+    <!-- Timeline: Education & Experience. EDIT: ganti isi <li> sesuai riwayat asli -->
+    <div class="timeline-grid">
+      <article class="glass card timeline">
+        <h3>EDUCATION</h3>
+        <ol>
+          <li><span class="num">01</span><div><h4>UIN Raden Mas Said Surakarta</h4><p>S1 Hukum Ekonomi Syariah (HES) · 2023 – Sekarang</p></div></li>
+          <li><span class="num">02</span><div><h4>[Nama SMA/MA/SMK]</h4><p>[Jurusan] · [Tahun – Tahun]</p></div></li>
+          <li><span class="num">03</span><div><h4>[Nama SMP/MTs]</h4><p>[Tahun – Tahun]</p></div></li>
+        </ol>
+      </article>
+      <article class="glass card timeline">
+        <h3>EXPERIENCE</h3>
+        <ol>
+          <li><span class="num">01</span><div><h4>Divisi Publikasi, Desain &amp; Dokumentasi (PDD)</h4><p>[Nama Organisasi/Kepanitiaan] · [Tahun]</p></div></li>
+          <li><span class="num">02</span><div><h4>Freelance Graphic Designer</h4><p>Poster, konten media sosial, dan materi cetak · [Tahun – Sekarang]</p></div></li>
+          <li><span class="num">03</span><div><h4>[Pengalaman Organisasi Lain]</h4><p>[Peran] · [Tahun]</p></div></li>
+        </ol>
+      </article>
+    </div>
+
+    <!-- Folder 3D: klik membuka tab di PORTFOLIO. Gambar pratinjau: assets/posters/poster-N.svg -->
+    <div class="folder-grid">
+      <button class="folder-card" data-tab="projects" type="button">
+        <span class="folder-back"></span>
+        <span class="folder-peek"><img src="assets/posters/poster-1.svg" alt=""><img src="assets/posters/poster-2.svg" alt=""><img src="assets/posters/poster-3.svg" alt=""></span>
+        <span class="folder-front glass">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>
+          <strong>Projects</strong><em>6+ Projects</em>
+        </span>
+      </button>
+      <button class="folder-card" data-tab="certificates" type="button">
+        <span class="folder-back"></span>
+        <span class="folder-peek"><img src="assets/certificates/cert-1.svg" alt=""><img src="assets/certificates/cert-2.svg" alt=""><img src="assets/certificates/cert-3.svg" alt=""></span>
+        <span class="folder-front glass">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v14H6z"/><path d="M9 8h6M9 12h4M9 21l3-3 3 3v-4H9z"/></svg>
+          <strong>Certificates</strong><em>Certificates</em>
+        </span>
+      </button>
+      <button class="folder-card" data-tab="awards" type="button">
+        <span class="folder-back"></span>
+        <span class="folder-peek"><img src="assets/awards/award-1.svg" alt=""><img src="assets/awards/award-2.svg" alt=""><img src="assets/awards/award-3.svg" alt=""></span>
+        <span class="folder-front glass">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8"/></svg>
+          <strong>Awards</strong><em>Awards</em>
+        </span>
+      </button>
+    </div>
+
+    <!-- Software Skill: 6 kartu seragam -->
+    <h3 class="block-title">SOFTWARE SKILL</h3>
+    <div class="skill-grid">
+      <article class="glass card skill"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#16a34a"/><path d="M12 28c0-9 5-14 16-14-1 9-6 14-16 14zM12 28l8-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><h4>CorelDRAW</h4><p>Vector Illustration &amp; Print Layout</p></article>
+      <article class="glass card skill"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#001e36"/><rect x="2" y="2" width="36" height="36" rx="8" fill="none" stroke="#31a8ff" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="15" fill="#31a8ff">Ps</text></svg><h4>Adobe Photoshop</h4><p>Photo Manipulation &amp; Visual Retouching</p></article>
+      <article class="glass card skill"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gCanva" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c4cc"/><stop offset="1" stop-color="#7d2ae8"/></linearGradient></defs><rect width="40" height="40" rx="20" fill="url(#gCanva)"/><text x="20" y="27" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="18" fill="#fff">C</text></svg><h4>Canva</h4><p>Rapid Social Media &amp; Presentation Design</p></article>
+      <article class="glass card skill"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#f59e0b"/><path d="M11 13h18M20 13v16M15 29h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h4>PixelLab</h4><p>Mobile Typography &amp; Poster Composition</p></article>
+      <article class="glass card skill"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f172a"/><path d="M12 14l9 6-9 6zM20 14l9 6-9 6z" fill="none" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/></svg><h4>CapCut</h4><p>Dynamic Video Editing &amp; Reels Content</p></article>
+      <article class="glass card skill"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#6d28d9"/><path d="M10 28l8-16 4 8 3-5 5 13" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h4>Alight Motion</h4><p>Motion Graphics &amp; Visual Effects</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. PORTFOLIO ============ -->
+<section id="portfolio" class="section portfolio">
+  <div class="container">
+    <h2 class="section-title">PORTFOLIO</h2>
+
+    <!-- Segmented control; kapsul geser #tab-indicator dikendalikan JS -->
+    <div class="tabs glass" role="tablist" aria-label="Filter portofolio">
+      <span id="tab-indicator" aria-hidden="true"></span>
+      <button class="tab-btn is-active" data-filter="projects" role="tab" aria-selected="true" type="button">PROJECTS</button>
+      <button class="tab-btn" data-filter="certificates" role="tab" aria-selected="false" type="button">CERTIFICATES</button>
+      <button class="tab-btn" data-filter="awards" role="tab" aria-selected="false" type="button">AWARDS</button>
+    </div>
+
+    <!-- Kartu dirender oleh js/main.js dari array data (6 proyek, sertifikat, award) -->
+    <div id="portfolio-grid" class="portfolio-grid" aria-live="polite"></div>
+
+    <!-- Galeri foto miring. GANTI gambar: assets/gallery/photo-1..5.svg dan teks <figcaption> -->
+    <h3 class="block-title">GALERI</h3>
+    <div class="gallery">
+      <figure class="polaroid glass" style="--rot:-6deg"><img src="assets/gallery/photo-1.svg" alt="Galeri 1" loading="lazy"><figcaption>Di balik layar proyek</figcaption></figure>
+      <figure class="polaroid glass" style="--rot:4deg"><img src="assets/gallery/photo-2.svg" alt="Galeri 2" loading="lazy"><figcaption>Sesi desain malam hari</figcaption></figure>
+      <figure class="polaroid glass" style="--rot:-3deg"><img src="assets/gallery/photo-3.svg" alt="Galeri 3" loading="lazy"><figcaption>Kepanitiaan PDD</figcaption></figure>
+      <figure class="polaroid glass" style="--rot:6deg"><img src="assets/gallery/photo-4.svg" alt="Galeri 4" loading="lazy"><figcaption>Dokumentasi acara</figcaption></figure>
+      <figure class="polaroid glass" style="--rot:-5deg"><img src="assets/gallery/photo-5.svg" alt="Galeri 5" loading="lazy"><figcaption>Meja kerja kreatif</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CONTACT ============ -->
+<section id="contact" class="section contact">
+  <div class="container">
+    <h2 class="section-title">CONTACT</h2>
+    <div class="contact-grid">
+
+      <!-- Kiri: Find Me & Direct Message -->
+      <div class="glass card find-me">
+        <h3>FIND ME</h3>
+        <ul class="social-list">
+          <li><a class="social-link glass-shine" href="https://www.instagram.com/_rrakhhaaa?fqnt=bGpybnNueWxnZGds" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></li>
+          <li><a class="social-link glass-shine" href="https://www.tiktok.com/@rakhaaa.29" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5M14 3c.3 2.6 2 4.4 5 4.6"/></svg>TikTok</a></li>
+          <li><a class="social-link glass-shine" href="https://wa.me/message/4IEI73LZUBSIA1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 114 20z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.600-1.200-2-2l.8-1-1-2z"/></svg>WhatsApp</a></li>
+          <li><a class="social-link glass-shine" href="mailto:nabilrakha17@gmail.com">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>nabilrakha17@gmail.com</a></li>
+        </ul>
+
+        <h3 class="sub">DIRECT MESSAGE</h3>
+        <!-- Dikirim ke WhatsApp atau Email lewat js/main.js -->
+        <form id="contact-form" autocomplete="off">
+          <label for="contact-name">Nama</label>
+          <input id="contact-name" name="name" type="text" required maxlength="60" placeholder="Nama kamu">
+          <label for="contact-contact">Email / Kontak</label>
+          <input id="contact-contact" name="contact" type="text" required maxlength="80" placeholder="Email atau nomor WhatsApp">
+          <label for="contact-message">Pesan</label>
+          <textarea id="contact-message" name="message" rows="4" required maxlength="500" placeholder="Tulis pesanmu"></textarea>
+          <div class="form-actions">
+            <button class="btn-glass glass" type="submit" data-via="wa">Kirim via WhatsApp</button>
+            <button class="btn-glass glass" type="submit" data-via="email">Kirim via Email</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Kanan: Guestbook (localStorage) -->
+      <div class="glass card guestbook">
+        <h3>GUESTBOOK</h3>
+        <form id="guestbook-form" autocomplete="off">
+          <div class="avatar-row">
+            <label class="avatar-pick" for="guest-avatar" title="Unggah foto profil (opsional)">
+              <img id="guest-avatar-preview" src="assets/avatar-default.svg" alt="Pratinjau avatar" width="56" height="56">
+              <span>Foto</span>
+            </label>
+            <input id="guest-avatar" type="file" accept="image/*" hidden>
+            <div class="grow">
+              <label for="guest-name">Nama</label>
+              <input id="guest-name" type="text" required maxlength="40" placeholder="Nama kamu">
+            </div>
+          </div>
+          <label for="guest-message">Pesan / Kesan</label>
+          <textarea id="guest-message" rows="3" required maxlength="300" placeholder="Tulis kesan kamu tentang portofolio ini"></textarea>
+          <button class="btn-glass glass" type="submit">Kirim komentar</button>
+        </form>
+        <ul id="guestbook-list" class="guest-list" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><p>© <span id="year">2026</span> Nabil Rakha Haidar. Dibuat dengan HTML, CSS, dan JavaScript.</p></footer>
+</section>
+</main>
+
+<!-- ============ MODAL OVERLAY (Liquid Glass) ============ -->
+
+<!-- Option -->
+<div id="modal-option" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="opt-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel glass small">
+    <button class="modal-close" data-close type="button" aria-label="Tutup">×</button>
+    <h3 id="opt-title">OPTION</h3>
+    <div class="setting-row"><span>Sound Effect</span><button id="toggle-sound" class="switch" role="switch" aria-checked="true" type="button"><i></i><b>ON</b></button></div>
+    <div class="setting-row"><span>Reduced Motion</span><button id="toggle-motion" class="switch" role="switch" aria-checked="false" type="button"><i></i><b>OFF</b></button></div>
+  </div>
+</div>
+
+<!-- Exit / Save point -->
+<div id="modal-exit" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel glass small center">
+    <button class="modal-close" data-close type="button" aria-label="Tutup">×</button>
+    <h3 id="exit-title">SAVE POINT</h3>
+    <p>Terima kasih telah berkunjung! Simpan progres atau hubungi Rakha?</p>
+    <div class="form-actions">
+      <button id="exit-contact" class="btn-glass glass" type="button">Hubungi Rakha</button>
+      <button id="exit-back" class="btn-glass glass" type="button">Kembali ke portofolio</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail karya / sertifikat / award (dipakai ulang oleh JS) -->
+<div id="modal-detail" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel glass wide">
+    <button class="modal-close" data-close type="button" aria-label="Tutup">×</button>
+    <div class="detail-layout">
+      <img id="detail-img" src="" alt="" class="detail-img">
+      <div class="detail-info">
+        <h3 id="detail-title">Judul Proyek</h3>
+        <p class="detail-meta"><span id="detail-year">2026</span> · <span id="detail-category">Poster / Social Media Design</span></p>
+        <div id="detail-badges" class="badges"></div>
+        <p id="detail-desc">Deskripsi konsep desain.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CV: EDIT isi atau ganti href tombol unduh dengan file CV asli di assets/cv-rakha.pdf -->
+<div id="modal-cv" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel glass wide">
+    <button class="modal-close" data-close type="button" aria-label="Tutup">×</button>
+    <div id="cv-print" class="cv">
+      <h3 id="cv-title">Nabil Rakha Haidar</h3>
+      <p class="cv-role">Graphic Designer · Mahasiswa Hukum Ekonomi Syariah</p>
+      <p class="cv-contact">nabilrakha17@gmail.com · instagram.com/_rrakhhaaa · tiktok.com/@rakhaaa.29</p>
+      <h4>Profil</h4>
+      <p>Mahasiswa HES UIN Raden Mas Said Surakarta dengan fokus pada desain grafis dan konten visual yang estetis, komunikatif, dan tepat sasaran.</p>
+      <h4>Pendidikan</h4>
+      <p>S1 Hukum Ekonomi Syariah, UIN Raden Mas Said Surakarta (2023 – Sekarang)</p>
+      <h4>Pengalaman</h4>
+      <p>Divisi Publikasi, Desain &amp; Dokumentasi (PDD) · Freelance Graphic Designer</p>
+      <h4>Keahlian</h4>
+      <p>CorelDRAW, Adobe Photoshop, Canva, PixelLab, CapCut, Alight Motion</p>
+    </div>
+    <div class="form-actions">
+      <button id="btn-print-cv" class="btn-glass glass" type="button">Cetak</button>
+      <a id="btn-download-cv" class="btn-glass glass" href="assets/cv-rakha.pdf" download>Unduh CV (PDF)</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
